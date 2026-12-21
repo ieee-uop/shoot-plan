@@ -26,7 +26,7 @@ img{max-width:100%;display:block}
 /* top bar */
 header{background:var(--blue);color:#fff;position:sticky;top:0;z-index:20}
 header .wrap{display:flex;align-items:center;gap:10px;min-height:52px}
-.brand{font-weight:700;font-size:17px;line-height:1.2;flex:1;min-width:0}
+.brand{font-weight:700;font-size:16px;line-height:1.2;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand small{display:block;font-weight:500;font-size:12px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lang{display:flex;background:rgba(255,255,255,.16);border-radius:999px;padding:3px}
 .lang button{border:0;background:none;color:#fff;min-width:38px;min-height:34px;border-radius:999px;font-weight:600;font-size:14px}
@@ -129,8 +129,8 @@ h2{font-size:22px;line-height:1.2;margin:22px 0 10px}
 .rule strong{font-size:18px;line-height:1.2}
 .rule span{font-size:15px;color:var(--mute)}
 footer{padding:28px 0 40px;font-size:13px;color:var(--mute)}
-.zone{display:flex;align-items:baseline;gap:8px}
-.zone small{color:var(--mute);font-size:14px}
+.zone{display:block}
+.zone small{display:block;color:var(--mute);font-size:14px;font-weight:400;margin-top:2px}
 @media(max-width:520px){.reel{grid-template-columns:104px 1fr}}
 @media(prefers-reduced-motion:no-preference){.task{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(8px)}}}
 .onw{margin:8px 0}.onw small{display:block;font-size:.8rem;opacity:.75;margin-bottom:3px}
@@ -148,6 +148,10 @@ footer{padding:28px 0 40px;font-size:13px;color:var(--mute)}
 .hint.act-h{margin:0 16px 14px}
 @media (prefers-reduced-motion:reduce){.hint{transition:none;opacity:1;transform:none}}
 @media(max-width:400px){header .wrap{gap:6px}.home{padding:0 10px}}
+.fl{display:inline-block;margin-top:4px;font-style:normal;font-size:12px;font-weight:600;border-radius:6px;padding:1px 8px;background:var(--line)}
+.fl.up{background:#E8F1F8;color:#00629B}.fl.down{background:#E9F6EE;color:#1E7A45}
+.where strong{display:block}
+.team{display:block;font-size:12px;opacity:.85;margin-bottom:2px}
 </style>
 </head>
 <body>

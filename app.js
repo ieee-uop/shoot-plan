@@ -2,33 +2,33 @@
 const P = window.PLAN, MAP = window.MAP;
 const UI = {
  ar: {plan: 'خطة التصوير', cams: 'الكاميرات', tasks: 'مهامي', map: 'اللحظات الكبيرة', reels: 'الريلز', rules: 'القواعد',
-  heroT: '6 كاميرات، 4 ريلز، يوم واحد', heroS: 'اختار رقمك. بتشوف مهمة وحدة بكل مرة، وكل ما تخلص بتطلعلك اللي بعدها.',
-  in: 'جوّا الملعب', inS: 'مع المتسابقين والطاولات', up: 'فوق وبرّا', upS: 'المدرج، الجمهور، المقابلات والبث',
+  heroT: 'فريقين، 6 كاميرات، 4 ريلز', heroS: 'اختار فريقك ورقمك. بتشوف مهمة وحدة بكل مرة، وكل ما تخلص بتطلعلك اللي بعدها.',
+  in: 'فريق تحت · الملعب', inS: 'مع الفرق والطاولات والمسرح', up: 'فريق فوق · المدرج', upS: 'المدرج، الباب، المقابلات والبث', fUp: 'فوق', fDown: 'تحت', camW: 'كاميرا',
   camera: 'كاميرا', of: 'من', next: 'خلصت، التالي', last: 'خلصت آخر مهمة', back: 'رجوع', later: 'كل مهامك',
   where: 'وين توقف', big: 'لحظة ما بتتكرر', with: 'مع كاميرا', onStory: 'اكتب على الستوري:', ask: 'السؤال',
   fin: 'خلصت كل مهامك', finS: 'ارفع آخر المقاطع لمسؤول الميديا. يعطيك العافية.', reset: 'ابدأ من جديد',
   reelsT: '4 ريلز من نفس اليوم', reelsS: 'كل ريل مبني من لقطات كاميرات معيّنة. هيك بتعرف ليش مهمتك مهمة.', from: 'بيتصوّر من',
   momT: '3 لحظات ما بتتكرر', momS: 'بنبّهك على الووكي قبلها بـ5 دقائق. كون بمكانك وابدأ قبلها بـ30 ثانية.',
-  rulesT: '7 قواعد لكل الكاميرات', approx: 'الأوقات تقريبية لحد ما تنزل الأجندة الرسمية. مكان الباب والتسجيل والقهوة وزاوية المقابلات تقريبي.',
-  mapNote: 'شكل الصالة يوم النهائي: 60 طاولة، والمسرح بآخرها.', ai: 'الصور توضيحية معمولة بالذكاء الاصطناعي. المكان الحقيقي هو المرجع.',
+  rulesT: '7 قواعد لكل الكاميرات', approx: 'الأوقات تقريبية لحد ما تنزل الأجندة الرسمية. مكان الباب والتسجيل والقهوة وزاوية المقابلات ونزلة الملعب تقريبي.',
+  mapNote: 'إنت داخل من المدرج: المسرح قدّامك، والملعب بالعرض فيه 60 طاولة.', ai: 'الصور توضيحية معمولة بالذكاء الاصطناعي. المكان الحقيقي هو المرجع.',
   tasksN: 'مهام', yourReels: 'لقطاتك بتروح على', help: 'شرح',
-  hMap: 'كل رقم = كاميرا، وهون بتبلش الصبح.', hCams: 'اكبس على رقمك. 1 لـ3 تحت مع الفرق، 4 لـ6 فوق.',
+  hMap: 'ف = فريق فوق، ت = فريق تحت. وهون بتبلش كل كاميرا الصبح.', hCams: 'فريق فوق بالمدرج، وفريق تحت بالملعب. كل فريق فيه كاميرا 1 و2 و3. اكبس على كاميرتك.',
   hSteps: 'الشرطات = وين وصلت بمهامك.', hTime: 'فوق: الساعة التقريبية. تحت: رقم المهمة.', hBig: 'لحظة ما بتتكرر: كون بمكانك قبلها بشوي.',
   hChips: 'هاي طريقة التصوير. كل أيقونة = شغلة تعملها.', hTip: 'المثلث = نصيحة أو تنبيه مهم.', hWhere: 'النقطة على الخريطة = وين توقف.',
   hNext: 'لما تخلص اكبس هون، وبتطلعلك المهمة اللي بعدها.', hList: 'كل مهامك بالترتيب. اكبس على أي وحدة لتفتحها.',
   hSeg: 'اكبس على الوقت، وبتشوف وين كل كاميرا بهاللحظة.', hReel: 'كل لون = كاميرا. هيك بتعرف لقطتك وين رح تروح.', hRules: 'هاي بتمشي على الكل، طول اليوم.'},
  en: {plan: 'Shoot plan', cams: 'Cameras', tasks: 'My tasks', map: 'Big moments', reels: 'Reels', rules: 'Rules',
-  heroT: '6 cameras, 4 reels, one day', heroS: 'Pick your number. You see one task at a time, and the next one appears when you finish.',
-  in: 'Inside the court', inS: 'With the teams and tables', up: 'Above and outside', upS: 'Stands, audience, interviews, live',
+  heroT: 'Two teams, 6 cameras, 4 reels', heroS: 'Pick your team and number. You see one task at a time, and the next one appears when you finish.',
+  in: 'Downstairs team · the court', inS: 'With the teams, tables and stage', up: 'Upstairs team · the stands', upS: 'Stands, door, interviews, live', fUp: 'Upstairs', fDown: 'Downstairs', camW: 'Camera',
   camera: 'Camera', of: 'of', next: 'Done, next', last: 'Finish the last task', back: 'Back', later: 'All your tasks',
   where: 'Where to stand', big: "Can't be repeated", with: 'With Camera', onStory: 'Write on the story:', ask: 'The question',
   fin: 'All your tasks are done', finS: 'Upload your last clips to the media lead. Thank you.', reset: 'Start again',
   reelsT: '4 reels from one day', reelsS: 'Each reel is cut from certain cameras, so you know why your task matters.', from: 'Filmed by',
   momT: "3 moments that can't be repeated", momS: 'You get a walkie alert 5 minutes before. Be in place and start 30 seconds early.',
-  rulesT: '7 rules for every camera', approx: 'Times are approximate until the official agenda is out. The door, registration, coffee and interview corner are approximate.',
-  mapNote: 'The hall on final day: 60 tables, the stage at the far end.', ai: 'Pictures are AI-generated illustrations. The real place is the reference.',
+  rulesT: '7 rules for every camera', approx: 'Times are approximate until the official agenda is out. The door, registration, coffee, interview corner and court steps are approximate.',
+  mapNote: 'You enter from the stands: the stage faces you, the court runs across with 60 tables.', ai: 'Pictures are AI-generated illustrations. The real place is the reference.',
   tasksN: 'tasks', yourReels: 'Your clips go into', help: 'Help',
-  hMap: 'Each number is a camera, and where it starts in the morning.', hCams: 'Tap your number. 1 to 3 down with the teams, 4 to 6 up top.',
+  hMap: 'U = upstairs team, D = downstairs team, and where each camera starts in the morning.', hCams: 'One team upstairs in the stands, one downstairs on the court. Each has cameras 1, 2 and 3. Tap yours.',
   hSteps: 'The bars show how far you are.', hTime: 'Top: the approximate time. Bottom: the task number.', hBig: "A moment that can't be repeated: be in place a bit early.",
   hChips: 'How to film it. Each icon is one thing to do.', hTip: 'The triangle means a tip or an important warning.', hWhere: 'The dot on the map is where you stand.',
   hNext: 'When you finish, tap here and the next task appears.', hList: 'All your tasks in order. Tap any one to open it.',
@@ -63,7 +63,11 @@ const I = {
 };
 const svg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k] || ''}</svg>`;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
-const HOME = {1: 'B', 2: 'E', 3: 'D', 4: 'F', 5: 'A', 6: 'K'};
+const HOME = {1: 'B', 2: 'M', 3: 'D', 4: 'F', 5: 'A', 6: 'E'};
+const NUM = {4: 1, 5: 2, 6: 3, 1: 1, 2: 2, 3: 3};
+const up = c => c.zone === 'up';
+const tag = c => (S.lang === 'ar' ? (up(c) ? 'ف' : 'ت') : (up(c) ? 'U' : 'D')) + NUM[c.id];
+const camName = c => S.lang === 'ar' ? `كاميرا ${up(c) ? 'فوق' : 'تحت'} ${NUM[c.id]}` : `${up(c) ? 'Upstairs' : 'Downstairs'} ${NUM[c.id]}`;
 const camById = id => P.cams.find(c => c.id === +id);
 
 let S = {lang: 'ar', done: {}, cur: {}};
@@ -96,17 +100,17 @@ function prog(c) { return (S.done[c.id] || []).length; }
 
 function viewHome() {
  const card = c => `<button class="cam" style="--c:${c.color}" data-go="cam-${c.id}">
-   <span class="n">${c.id}</span><strong>${esc(L(c.name))}</strong><span>${c.tasks.length} ${esc(U('tasksN'))}</span>
+   <span class="n">${NUM[c.id]}</span><strong>${esc(L(c.name))}</strong><span>${esc(camName(c))} · ${c.tasks.length} ${esc(U('tasksN'))}</span>
    <span class="bar"><i style="width:${prog(c) / c.tasks.length * 100}%"></i></span></button>`;
  const group = z => P.cams.filter(c => c.zone === z).map(card).join('');
  return `<section class="hero"><div class="wrap">
    <h1>${esc(U('heroT'))}</h1><p>${esc(U('heroS'))}</p>
-   ${mapBox(P.cams.map(c => ({spot: HOME[c.id], color: c.color, label: c.id})))}
+   ${mapBox(P.cams.map(c => ({spot: HOME[c.id], color: c.color, label: tag(c)})))}
    ${hint('hMap', 'lt')}<p class="note">${esc(U('mapNote'))}</p></div></section>
   ${navRow([['', U('cams')], ['reels', U('reels')], ['moments', U('map')], ['rules', U('rules')]], '')}
   <div class="wrap">${hint('hCams')}
-   <h2 class="zone">${esc(U('in'))} <small>${esc(U('inS'))}</small></h2><div class="cams">${group('in')}</div>
    <h2 class="zone">${esc(U('up'))} <small>${esc(U('upS'))}</small></h2><div class="cams">${group('up')}</div>
+   <h2 class="zone">${esc(U('in'))} <small>${esc(U('inS'))}</small></h2><div class="cams">${group('in')}</div>
   </div>`;
 }
 
@@ -122,10 +126,10 @@ function taskCard(c, i) {
    ${t.d ? `<p class="d">${esc(L(t.d))}</p>` : ''}
    ${t.q ? `<p class="q">${esc(L(t.q))}</p>` : ''}
    ${t.on ? `<div class="onw"><small>${esc(U('onStory'))}</small><span class="on" dir="ltr">${esc(t.on)}</span></div>` : ''}
-   ${pair ? `<div class="pair" style="--p:${pair.color}"><i>${pair.id}</i>${esc(U('with'))} ${pair.id}</div>` : ''}
+   ${pair ? `<div class="pair" style="--p:${pair.color}"><i>${tag(pair)}</i>${S.lang === 'ar' ? 'مع' : 'With'} ${esc(camName(pair))}</div>` : ''}
    <div class="chips">${['phone', ...t.chips].map(k => `<span>${svg(k)}${esc(k === 'phone' ? (S.lang === 'ar' ? 'عمودي' : 'Vertical') : L(P.chips[k]))}</span>`).join('')}</div>${hint('hChips')}
    ${t.tip ? `<p class="tip">${svg('warn')}<span>${esc(L(t.tip))}</span></p>${hint('hTip')}` : ''}
-   <div class="where">${mapBox([{spot: t.spot, color: c.color, label: c.id}])}<div><span>${esc(U('where'))}</span><strong>${esc(L(P.spots[t.spot]))}</strong></div></div>${hint('hWhere')}
+   <div class="where">${mapBox([{spot: t.spot, color: c.color, label: tag(c)}])}<div><span>${esc(U('where'))}</span><strong>${esc(L(P.spots[t.spot]))}</strong><em class="fl ${P.spots[t.spot].f}">${esc(U(P.spots[t.spot].f === 'up' ? 'fUp' : 'fDown'))}</em></div></div>${hint('hWhere')}
   </div>
   <div class="act">${i > 0 ? `<button class="back" data-prev>${esc(U('back'))}</button>` : ''}<button class="next" data-next>${esc(i === n - 1 ? U('last') : U('next'))}</button></div>${hint('hNext', 'act-h')}
  </article>`;
@@ -134,7 +138,7 @@ function taskCard(c, i) {
 function viewCam(c, tab) {
  const n = c.tasks.length, done = S.done[c.id] || [], cur = Math.min(S.cur[c.id] ?? 0, n);
  const head = `<section class="ch" style="--c:${c.color}"><div class="wrap">
-   <div class="row"><span class="n">${c.id}</span><div><h1>${esc(U('camera'))} ${c.id} · ${esc(L(c.name))}</h1></div></div>
+   <div class="row"><span class="n">${NUM[c.id]}</span><div><small class="team">${esc(U(up(c) ? 'up' : 'in'))}</small><h1>${esc(camName(c))} · ${esc(L(c.name))}</h1></div></div>
    <p>${esc(L(c.role))}</p>
    <div class="steps" aria-hidden="true">${c.tasks.map((_, k) => `<i class="${done.includes(k) ? 'done' : ''} ${k === cur ? 'now' : ''}"></i>`).join('')}</div>${hint('hSteps', 'lt')}
   </div></section>`;
@@ -152,7 +156,7 @@ function viewReels(back) {
   ${P.reels.map(r => `<article class="reel"><img src="img/${r.img}.jpg" alt=""><div>
    <h3>${esc(L(r.t))}</h3><p>${esc(L(r.d))}</p>
    <div class="beats">${r.beats.map(b => `<span style="--c:${camById(b.c).color}">${esc(L(b))}</span>`).join('')}</div>
-   <p class="from">${esc(U('from'))} ${r.cams.map(id => `<i style="background:${camById(id).color}">${id}</i>`).join('')}</p>
+   <p class="from">${esc(U('from'))} ${r.cams.map(id => `<i style="background:${camById(id).color}">${tag(camById(id))}</i>`).join('')}</p>
   </div></article>`).join('')}<footer>${esc(U('ai'))}</footer></div>`;
 }
 
@@ -166,8 +170,8 @@ function viewMoments(back) {
  if (S.last) rows.sort((x, y) => (y.c.id === +S.last) - (x.c.id === +S.last));
  return `${back}<div class="wrap"><h2>${esc(U('momT'))}</h2><p class="note" style="margin-bottom:12px">${esc(U('momS'))}</p>${hint('hSeg')}
   <div class="seg">${P.moments.map(x => `<button data-mom="${x.id}" aria-pressed="${x.id === mom}"><bdi dir="ltr">~${esc(x.time)}</bdi> · ${esc(L(x.t))}</button>`).join('')}</div>
-  ${mapBox(rows.map(r => ({spot: r.spot, color: r.c.color, label: r.c.id, dim: S.last && r.c.id !== +S.last})))}
-  <div class="who">${rows.map(r => `<div><i style="background:${r.c.color}">${r.c.id}</i><span><strong>${esc(L(P.spots[r.spot]))}</strong><br>${esc(r.t ? L(r.t.t) : L(r.c.name))}</span></div>`).join('')}</div>
+  ${mapBox(rows.map(r => ({spot: r.spot, color: r.c.color, label: tag(r.c), dim: S.last && r.c.id !== +S.last})))}
+  <div class="who">${rows.map(r => `<div><i style="background:${r.c.color}">${tag(r.c)}</i><span><strong>${esc(camName(r.c))} · ${esc(L(P.spots[r.spot]))}</strong><br>${esc(r.t ? L(r.t.t) : L(r.c.name))}</span></div>`).join('')}</div>
   <footer>${esc(U('approx'))}</footer></div>`;
 }
 
