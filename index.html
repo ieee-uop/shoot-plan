@@ -46,7 +46,7 @@ nav button[aria-current=true]{background:var(--ink);color:var(--bg);border-color
 .map{position:relative;border-radius:16px;overflow:hidden;background:#E9EDF1}
 .map img{width:100%}
 .pin{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;pointer-events:none}
-.pin b{background:var(--c);color:#fff;font-size:13px;font-weight:700;border-radius:8px;padding:2px 8px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.pin b{background:var(--c);color:#fff;font-size:11px;line-height:1.25;text-align:center;font-weight:700;border-radius:7px;padding:3px 7px;white-space:pre;box-shadow:0 2px 6px rgba(0,0,0,.25)}
 .pin i{width:2px;height:12px;background:var(--c)}
 .pin u{width:12px;height:12px;border-radius:50%;background:var(--c);border:2px solid #fff;margin-top:-2px;text-decoration:none}
 .pin.dim{opacity:.35}
@@ -152,6 +152,17 @@ footer{padding:28px 0 40px;font-size:13px;color:var(--mute)}
 .fl.up{background:#E8F1F8;color:#00629B}.fl.down{background:#E9F6EE;color:#1E7A45}
 .where strong{display:block}
 .team{display:block;font-size:12px;opacity:.85;margin-bottom:2px}
+.lbl{display:block;font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--c);margin:14px 0 4px;text-transform:uppercase}
+.body>.lbl:first-child{margin-top:0}
+.why{display:block;color:var(--mute);font-size:14px;margin-top:4px;line-height:1.5}
+.flex{margin:10px 0 0;font-size:14px;color:var(--mute);border-inline-start:3px solid var(--c);padding-inline-start:10px}
+.quick{margin:26px 0 8px}.quick h2{font-size:18px;margin:0 0 10px}
+.quick ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.quick li{display:flex;gap:10px;align-items:center;font-size:15px}
+.quick svg{width:20px;height:20px;flex:none;opacity:.8}
+.where{margin-top:0;padding-top:0;border-top:0}
+.sec{position:absolute;transform:translate(-50%,-50%);background:rgba(255,255,255,.92);color:#0B2A44;font:700 12px/1 system-ui,sans-serif;width:20px;height:20px;border-radius:6px;display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.3);pointer-events:none}
+.where .sec{width:14px;height:14px;font-size:9px;border-radius:4px}
 </style>
 </head>
 <body>
@@ -162,8 +173,8 @@ footer{padding:28px 0 40px;font-size:13px;color:var(--mute)}
  <div class="lang" role="group" aria-label="Language"><button id="lAr" aria-pressed="true">ع</button><button id="lEn" aria-pressed="false">EN</button></div>
 </div></header>
 <main id="app"><p class="wrap" style="padding:24px 16px">جاري التحميل…</p></main>
-<script src="data.js?v=3"></script>
-<script src="map.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="data.js?v=5"></script>
+<script src="map.js?v=5"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
