@@ -3,7 +3,7 @@ const P = window.PLAN, MAP = window.MAP;
 const UI = {
  ar: {plan: 'خطة التصوير', cams: 'الكاميرات', tasks: 'مهامي', map: 'اللحظات الكبيرة', reels: 'الريلز', rules: 'القواعد',
   heroT: 'فريقين، كل فريق 3 كاميرات', heroS: 'اختار فريقك وكاميرتك. بتشوف مهمة وحدة، وكل ما تخلص بتطلعلك اللي بعدها.', shotW: 'الشوت اللي بدنا إياه', whyW: 'وين توقف وليش', flex: 'لقيت مكان أحسن؟ روح عليه. المهم الشوت يطلع زي الصورة.', rulesH: 'قبل ما تبلش', home: 'كل الكاميرات',
-  in: 'فريق 2 · تحت بالملعب', inS: 'مع الفرق والطاولات والمسرح', up: 'فريق 1 · فوق بالمدرج', upS: 'الباب، المقابلات، البث', fUp: 'فوق', fDown: 'تحت', camW: 'كاميرا',
+  in: 'فريق 2 · تحت بالملعب', inS: 'المتسابقين بس: الطاولات والمسرح', up: 'فريق 1 · فوق', upS: 'الطلاب، الرعاة، الفعاليات والتسجيل', fUp: 'فوق', fDown: 'تحت', camW: 'كاميرا',
   camera: 'كاميرا', of: 'من', next: 'خلصت، التالي', last: 'خلصت آخر مهمة', back: 'رجوع', later: 'كل مهامك',
   where: 'وين توقف', big: 'لحظة ما بتتكرر', with: 'مع كاميرا', onStory: 'اكتب على الستوري:', ask: 'السؤال',
   fin: 'خلصت كل مهامك', finS: 'ارفع آخر المقاطع لمسؤول الميديا. يعطيك العافية.', reset: 'ابدأ من جديد',
@@ -19,7 +19,7 @@ const UI = {
   hSeg: 'اكبس على الوقت، وبتشوف وين كل كاميرا بهاللحظة.', hReel: 'كل لون = كاميرا. هيك بتعرف لقطتك وين رح تروح.', hRules: 'هاي بتمشي على الكل، طول اليوم.'},
  en: {plan: 'Shoot plan', cams: 'Cameras', tasks: 'My tasks', map: 'Big moments', reels: 'Reels', rules: 'Rules',
   heroT: 'Two teams, 3 cameras each', heroS: 'Pick your team and camera. You see one task, and the next one appears when you finish.', shotW: 'The shot we want', whyW: 'Where to stand and why', flex: 'Found a better spot? Go for it. What matters is the shot looks like the picture.', rulesH: 'Before you start', home: 'All cameras',
-  in: 'Team 2 · down on the court', inS: 'With the teams, tables and stage', up: 'Team 1 · up in the stands', upS: 'Door, interviews, live', fUp: 'Upstairs', fDown: 'Downstairs', camW: 'Camera',
+  in: 'Team 2 · down on the court', inS: 'Competitors only: tables and stage', up: 'Team 1 · upstairs', upS: 'Students, sponsors, events, registration', fUp: 'Upstairs', fDown: 'Downstairs', camW: 'Camera',
   camera: 'Camera', of: 'of', next: 'Done, next', last: 'Finish the last task', back: 'Back', later: 'All your tasks',
   where: 'Where to stand', big: "Can't be repeated", with: 'With Camera', onStory: 'Write on the story:', ask: 'The question',
   fin: 'All your tasks are done', finS: 'Upload your last clips to the media lead. Thank you.', reset: 'Start again',
@@ -85,7 +85,8 @@ function pins(list) {
   const xy = MAP.p[p.spot]; if (!xy) return '';
   const k = seen[p.spot] = (seen[p.spot] || 0) + 1;
   const off = [0, 0.075, -0.075, 0.15, -0.15, 0.225][k - 1];
-  return `<span class="pin${p.dim ? ' dim' : ''}${xy[1] < 0.25 ? ' down' : ''}" style="--c:${p.color};left:${(xy[0] + off) * 100}%;top:${xy[1] * 100}%"><b>${esc(p.label)}</b><i></i><u></u></span>`;
+  const ex = xy[0] + off;
+  return `<span class="pin${p.dim ? ' dim' : ''}${xy[1] < 0.25 ? ' down' : ''}${ex > 0.82 ? ' er' : ex < 0.18 ? ' el' : ''}${p.label === '' ? ' nol' : ''}" style="--c:${p.color};left:${(xy[0] + off) * 100}%;top:${xy[1] * 100}%"><b>${esc(p.label)}</b><i></i><u></u></span>`;
  }).join('');
 }
 const secs = () => Object.entries(MAP.s || {}).map(([k, [x, y]]) => `<span class="sec" style="left:${x * 100}%;top:${y * 100}%">${k}</span>`).join('');
@@ -129,11 +130,11 @@ function taskCard(c, i) {
    ${t.d ? `<p class="d">${esc(L(t.d))}</p>` : ''}
    ${t.q ? `<p class="q">${esc(L(t.q))}</p>` : ''}
    ${t.on ? `<div class="onw"><small>${esc(U('onStory'))}</small><span class="on" dir="ltr">${esc(t.on)}</span></div>` : ''}
-   ${pair ? `<div class="pair" style="--p:${pair.color}"><i>${tag(pair)}</i>${S.lang === 'ar' ? 'مع' : 'With'} ${esc(camName(pair))}</div>` : ''}
+   ${pair ? `<div class="pair" style="--p:${pair.color}"><i>${NUM[pair.id]}</i>${S.lang === 'ar' ? 'مع' : 'With'} ${esc(camName(pair))}</div>` : ''}
    <div class="chips">${['phone', ...t.chips].map(k => `<span>${svg(k)}${esc(k === 'phone' ? (S.lang === 'ar' ? 'عمودي' : 'Vertical') : L(P.chips[k]))}</span>`).join('')}</div>
    ${t.tip ? `<p class="tip">${svg('warn')}<span>${esc(L(t.tip))}</span></p>` : ''}
    <small class="lbl">${esc(U('whyW'))}</small>
-   <div class="where">${mapBox([{spot: t.spot, color: c.color, label: tag(c)}])}<div><strong>${esc(L(P.spots[t.spot]))}</strong><span class="why">${esc(S.lang === 'ar' ? P.spots[t.spot].war || '' : P.spots[t.spot].wen || '')}</span></div></div>
+   <div class="where">${mapBox([{spot: t.spot, color: c.color, label: ''}])}<div><strong>${esc(L(P.spots[t.spot]))}</strong><span class="why">${esc(S.lang === 'ar' ? P.spots[t.spot].war || '' : P.spots[t.spot].wen || '')}</span></div></div>
    <p class="flex">${esc(U('flex'))}</p>
   </div>
   <div class="act">${i > 0 ? `<button class="back" data-prev>${esc(U('back'))}</button>` : ''}<button class="next" data-next>${esc(i === n - 1 ? U('last') : U('next'))}</button></div>
